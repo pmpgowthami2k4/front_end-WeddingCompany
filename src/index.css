@@ -1,0 +1,381 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&display=swap');
+
+
+html, body {
+  height: 100%;
+  overflow: hidden !important;   /* 🚀 disables scrollbar */
+}
+
+
+/* Brand + muted */
+:root {
+  --brand: #1f6f8b;
+  --muted: #6b7280;
+}
+
+/* GLOBAL TYPOGRAPHY */
+html, body {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Figma Background Gradient */
+body {
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif !important;
+
+  background:
+    /* Bottom-left strong blue glow */
+    radial-gradient(
+      900px 700px at 10% 85%,
+      rgba(87, 198, 255, 0.65) 0%,
+      rgba(87, 198, 255, 0) 70%
+    ),
+
+    /* Top-right light cyan glow */
+    radial-gradient(
+      900px 700px at 90% 10%,
+      rgba(210, 240, 255, 0.60) 0%,
+      rgba(210, 240, 255, 0) 70%
+    ),
+
+    /* Main diagonal background */
+    linear-gradient(
+      135deg,
+      #d7f1ff 0%,
+      #e8fbff 35%,
+      #d0f1ff 70%,
+      #b0e4ff 100%
+    );
+}
+
+/* Serif Titles (Playfair Display) */
+.serif-title {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Hero Title */
+.title-display {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 700;
+  font-size: 64px;
+  color: #144b55;
+  line-height: 1.05;
+  text-align: center;
+}
+
+/* Result big number */
+.result-number {
+  font-family: 'Playfair Display', serif !important;
+  font-weight: 700;
+  font-size: 120px;
+  color: #144b55;
+}
+
+/* Center Card Wrapper */
+.container-center {
+  width: 78%;
+  max-width: 1150px;
+  height: 75vh;
+
+  margin: 0 auto;
+
+  background: rgba(255, 255, 255, 0.96);
+  border-radius:14px;
+  /* box-shadow: */
+ box-shadow:
+  0 0 0 22px rgba(190, 207, 238, 0.55),
+  0 12px 30px rgba(0, 60, 110, 0.16);
+
+
+
+
+  
+  outline: 4px solid rgba(255, 255, 255, 1); /* strong white line */
+
+
+  outline: 3px solid rgba(225, 245, 255, 0.9);
+
+  padding: 40px 60px 50px;
+
+  transform: scale(0.93);
+  transform-origin: center center;   /* KEY FIX */
+}
+
+
+.page-wrapper {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;     /* centers vertically */
+  overflow: hidden;
+}
+
+
+
+
+
+
+
+
+
+
+/* Progress bar (legacy, no longer used but kept if needed) */
+.progress-track {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+}
+.progress-fill {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f3b44, #4aa3c7);
+}
+
+/* Option Buttons */
+.option {
+  background: #eaf4f8;
+  border: 1px solid rgba(17, 118, 138, 0.12);
+  padding: 14px 20px;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.option:hover {
+  background: rgba(17, 118, 138, 0.12);
+}
+
+.option.selected {
+  background: rgba(17, 118, 138, 0.20);
+  box-shadow: 0 6px 18px rgba(17, 118, 138, 0.10);
+  border-color:#96E5FF;
+}
+
+/* Subtitle pill */
+.pill {
+  display: inline-block;
+  background: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #374151;
+
+  box-shadow:
+   0 4px 10px rgba(0, 0, 0, 0.04),   /* softer outer shadow */
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);  /* softer inset highlight */
+}
+
+
+
+
+
+
+
+
+
+
+/* Shrink the entire quiz content slightly */
+.container-center {
+  transform: scale(0.93);
+  transform-origin: top center;
+}
+
+/* Reduce padding inside the quiz block */
+.bg-white.rounded-xl.p-8.shadow-sm {
+  padding: 28px !important;   /* was 32px (p-8) */
+}
+
+/* Tighten spacing between items */
+.grid.gap-3 {
+  gap: 8px !important;  
+}
+
+/* Reduce the height of option buttons */
+.option {
+  padding: 12px 16px !important;
+}
+
+/* Reduce top spacing before buttons */
+.mt-6 {
+  margin-top: 12px !important;
+}
+
+/* Ensure buttons never overflow the container */
+.container-center {
+  overflow: hidden !important;
+}
+
+.container-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.93);
+}
+
+
+.bg-white.rounded-xl.p-8.shadow-sm {
+  max-width: 850px;      /* ← reduce inner box width */
+  margin: 0 auto;        /* center */
+}
+
+
+
+.nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 12px rgba(15, 59, 68, 0.10);
+  backdrop-filter: blur(6px);
+}
+
+/* LEFT BUTTON (disabled) */
+.nav-btn.disabled {
+  background: rgba(255, 255, 255, 0.55);   /* lighter like screenshot */
+  cursor: not-allowed;
+}
+
+.nav-btn.disabled svg {
+  stroke: #b9c2c9;   /* thin light gray arrow */
+}
+
+/* RIGHT BUTTON (active) */
+.nav-btn.active {
+  background: linear-gradient(
+    180deg,
+    #E5F7FF 0%,
+    #C6ECFF 100%       /* accurate soft aqua */
+  );
+}
+
+.nav-btn.active svg {
+  stroke: #0f3b44;    /* dark teal arrow */
+}
+
+/* Hover (active only) */
+.nav-btn.active:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 59, 68, 0.15);
+}
+
+
+.gradient-text {
+  background: linear-gradient(90deg, #144b55 0%, #1e88a8 50%, #53b4d7 100%);
+  background-clip: text;               /* Standard property */
+  -webkit-background-clip: text;       /* Safari + Chrome */
+  color: transparent;                  /* Standard way */
+  -webkit-text-fill-color: transparent;/* Safari */
+}
+.serif-title {
+  font-family: 'DM Serif Display', serif !important;
+  font-style: italic;
+  font-weight: 560;      /* makes it appear bold like Figma */
+  font-size: 64px;
+  line-height: 1.05;
+  text-align: center;
+
+  /* Title gradient */
+  background: linear-gradient(90deg, #15313D, #3CABDA);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+
+
+/* Paw Icon */
+.paw {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+
+  /* Position relative to viewport like your screenshot */
+  left: 220px;
+  bottom: 70px;
+
+  pointer-events: none;
+  user-select: none;
+  z-index: 10;
+}
+
+/* Best of Luck bubble */
+.best-luck {
+  position: absolute;
+  width: 160px;
+  transform: scaleX(-1);
+
+  /* Position matches your Figmas left-floating bubble */
+  left: 140px;
+  bottom: 190px;
+
+  pointer-events: none;
+  user-select: none;
+  z-index: 10;
+}
+
+/* Container to hold both */
+.paw-container {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 2;
+}
+/* This anchors paw to the card corner visually */
+.paw-wrapper {
+  position: absolute;
+  bottom: -5px;  /* pushes outside the card slightly */
+  left: -20px;    /* aligns with screenshot */
+  width: 180px;
+  height: 180px;
+  pointer-events: none;
+  z-index: 50;
+}
+
+
+.paw-img {
+  position: absolute;
+  width: 150px;
+  bottom: 0;
+  left: 0;
+  z-index: 24;
+}
+
+.speech-bubble {
+  position: absolute;
+  width: 170px;
+  bottom: 105px;   /* lifts bubble above paw */
+  left: -105px;
+  z-index: 1;
+  transform: rotate(-5deg);
+ 
+}
+
+/* Paw bounce animation */
+@keyframes pawBounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Bubble float animation */
+@keyframes bubbleFloat {
+  0%,100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-5px); opacity: .95; }
+}
